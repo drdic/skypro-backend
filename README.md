@@ -1,4 +1,62 @@
-# Задание
+# skypro-backend
+
+Домашние задания по курсу «Бэкенд» (Skypro). Репозиторий содержит отдельную ветку на каждое задание.
+
+## Ветки
+
+| Ветка | Задание | Что внутри |
+|---|---|---|
+| `main` | база | обзор репозитория, условия заданий |
+| `hw-1` | hw-1 — анализ сетевого запроса | отчёт [`backend-02/hw-1.md`](hw-1.md): IP-адрес, тело ответа и версия HTTP для GET-запроса к внутреннему API аналитики Skypro |
+| `hw-2` | hw-2 — сервер на Node.js | http-сервер на модулях `http` и `fs`, модуль чтения `users.json`, nodemon, скрипты `dev`/`start` (эта ветка) |
+
+## Структура проекта
+
+```
+backend-02/
+├── package.json          # зависимости и скрипты (dev — nodemon, start — node)
+├── README.md             # описание репозитория + условие hw-2 + инструкция запуска
+├── hw-1.md               # отчёт по hw-1 (ветка hw-1)
+└── src/
+    ├── index.js          # HTTP-сервер и обработчик запросов
+    ├── data/
+    │   └── users.json    # данные пользователей
+    └── modules/
+        └── users.js      # модуль чтения users.json (fs + path)
+```
+
+## Быстрый старт (ветка `hw-2`)
+
+```bash
+git checkout hw-2
+cd backend-02
+npm install
+npm run dev        # nodemon
+# или
+npm start          # обычный запуск
+```
+
+Сервер поднимается на `http://127.0.0.1:3003/` (порт можно переопределить переменной окружения `PORT`).
+
+## Сценарии (hw-2)
+
+| Запрос | Ответ | Код |
+|---|---|---|
+| `/` | `Hello, World!` | 200 |
+| `/?hello=Иван` | `Hello, Иван.` | 200 |
+| `/?hello` | `Enter a name` | 400 |
+| `/?users` | JSON из `users.json` | 200 |
+| `/?foo=bar` | (пусто) | 500 |
+
+## Деплой
+
+Приложение развёрнуто на VPS: Node.js-процесс под `pm2` (имя `skypro-hw2`, порт 3003), перед ним — nginx как reverse-proxy (vhost `test.zev.su`, HTTP → HTTPS), валидный сертификат Let's Encrypt.
+
+Развёрнутый стенд: https://test.zev.su/
+
+---
+
+# Задание hw-2
 
 **Создать сервер на Node.js с использование модулей Http и Fs.**
 
@@ -65,4 +123,3 @@ console.log(url.searchParams);
 
 В [справочнике](https://www.iana.org/assignments/media-types/media-types.xhtml) в столбце _Name_ указывается что за тип
 данных, а столбце _Template_ какой следует указывать Content-Type.
-
