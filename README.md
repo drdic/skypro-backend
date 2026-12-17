@@ -91,4 +91,6 @@ npm start              # обычный запуск
 
 ## Деплой
 
-Приложение развёрнуто на VPS: Node.js-процесс под `pm2` (имя `skypro-hw4`, порт 3005), перед ним — nginx как reverse-proxy (vhost `skypro.zev.su`), сертификат Let's Encrypt.
+Приложение развёрнуто на VPS: Node.js-процесс под `pm2` (имя `skypro-hw4`, порт 3005), перед ним — nginx как reverse-proxy (vhost `test.zev.su`), сертификат Let's Encrypt.
+
+Стенд: https://test.zev.su (например, https://test.zev.su/users и https://test.zev.su/books).
