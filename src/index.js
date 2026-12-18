@@ -1,12 +1,25 @@
-const http = require('http');
+import dotenv from 'dotenv';
+import mongoose from 'mongoose';
+import app from './app.js';
 
-const server = http.createServer((request, response) => {
+dotenv.config();
 
-    // Написать обработчик запроса:
-    // - Ответом на запрос `?hello=<name>` должна быть **строка** "Hello, <name>.", код ответа 200
-    // - Если параметр `hello` указан, но не передано `<name>`, то ответ **строка** "Enter a name", код ответа 400
-    // - Ответом на запрос `?users` должен быть **JSON** с содержимым файла `data/users.json`, код ответа 200
-    // - Если никакие параметры не переданы, то ответ **строка** "Hello, World!", код ответа 200
-    // - Если переданы какие-либо другие параметры, то пустой ответ, код ответа 500
+const PORT = process.env.PORT || 3005;
+const HOST = process.env.HOST || '127.0.0.1';
+const MONGO_URI = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/library';
 
-});
+const start = async () => {
+  try {
+    await mongoose.connect(MONGO_URI);
+    console.log('Подключение к MongoDB установлено');
+
+    app.listen(PORT, HOST, () => {
+      console.log(`Сервер запущен: http://${HOST}:${PORT}`);
+    });
+  } catch (error) {
+    console.error('Не удалось запустить сервер:', error.message);
+    process.exit(1);
+  }
+};
+
+start();
